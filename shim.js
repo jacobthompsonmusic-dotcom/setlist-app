@@ -1,6 +1,8 @@
 /* Stands in for Claude's storage so the Setlist page runs on its own.
    Every document lives on this device (IndexedDB). If sync is set up, one JSON file in a private GitHub repository is merged with it.
    Merge rule: newest edit wins, field by field, so edits made offline on two devices both survive unless they touch the same field. */
+/* Object.hasOwn arrived in Safari 15.4 */
+if(!Object.hasOwn)Object.defineProperty(Object,'hasOwn',{value:(o,k)=>Object.prototype.hasOwnProperty.call(Object(o),k),configurable:true,writable:true});
 (()=>{
 const DB='setlist',ST='kv';let docs=new Map(),clock=0,subs=new Set(),idb=null;
 const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
